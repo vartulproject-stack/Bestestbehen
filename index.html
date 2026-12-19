@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sister From Another Mother ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-pastel: linear-gradient(135deg, #ffe4ec 0%, #fff0e5 45%, #ede4ff 100%);
+    --bg-night: linear-gradient(135deg, #1b1128 0%, #2d1b42 50%, #141a33 100%);
+    --card-bg: rgba(255, 255, 255, 0.88);
+    --text-dark: #3b2a3e;
+    --accent: #ff5d8f;
+    --accent-soft: #ff9eb5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-pastel);
+    color: var(--text-dark);
+    transition: background 1.4s ease, color 1.2s ease;
+    position: relative;
+  }
+
+  /* Scrapbook subtle dots for Layers 1-8 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 93, 143, 0.16) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    pointer-events: none;
+    transition: opacity 1.2s ease;
+    z-index: 0;
+  }
+
+  body.night-mode {
+    background: var(--bg-night);
+    color: #f8f0ff;
+  }
+
+  body.night-mode::before {
+    opacity: 0;
+  }
+
+  /* Stars container for Layers 9-10 */
+  #stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    z-index: 0;
+  }
+  body.night-mode #stars { opacity: 1; }
+
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle var(--dur, 2.5s) infinite ease-in-out;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.25; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+
+  /* Floating Music Button */
+  .music-btn {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.85);
+    border: 2px solid var(--accent-soft);
+    color: var(--accent);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s;
+  }
+  .music-btn:hover { transform: scale(1.05); }
+
+  /* Progress dots */
+  .progress {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    z-index: 50;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 93, 143, 0.3);
+    transition: all 0.3s ease;
+  }
+  .dot.active {
+    width: 22px;
+    border-radius: 10px;
+    background: var(--accent);
+  }
+  body.night-mode .dot { background: rgba(255, 255, 255, 0.3); }
+  body.night-mode .dot.active { background: #ff9eb5; }
+
+  /* Layer Wrapper */
+  .layer {
+    position: absolute;
+    width: 92%;
+    max-width: 480px;
+    max-height: 86vh;
+    overflow-y: auto;
+    padding: 28px 24px;
+    background: var(--card-bg);
+    border-radius: 26px;
+    box-shadow: 0 18px 45px rgba(80, 30, 60, 0.14);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(25px) scale(0.96);
+    transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 10;
+  }
+  .layer.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+  body.night-mode .layer {
+    background: rgba(38, 22, 58, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.5);
+  }
+
+  .sticker {
+    width: 125px;
+    height: 125px;
+    object-fit: contain;
+    margin: 0 auto 14px;
+    display: block;
+    border-radius: 16px;
+  }
+
+  h1, h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 2.1rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  body.night-mode h1, body.night-mode h2 { color: #ffb3c6; }
+
+  p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .btn {
+    background: linear-gradient(135deg, #ff5d8f, #ff85a2);
+    color: #fff;
+    border: none;
+    padding: 12px 26px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 93, 143, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 8px;
+  }
+  .btn:hover { transform: translateY(-2px) scale(1.03); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+  /* Layer 2: Balloons */
+  .balloon-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 18px 0;
+  }
+  .balloon {
+    width: 56px;
+    height: 68px;
+    background: radial-gradient(circle at 30% 30%, #ff9eb5, #ff4d7d);
+    border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    box-shadow: 0 8px 15px rgba(255, 77, 125, 0.25);
+    transition: transform 0.2s, opacity 0.3s;
+    animation: float 2.8s infinite ease-in-out;
+  }
+  .balloon:nth-child(2) { background: radial-gradient(circle at 30% 30%, #b5b0ff, #7c6bff); animation-delay: 0.3s; }
+  .balloon:nth-child(3) { background: radial-gradient(circle at 30% 30%, #ffd6a5, #ff9f43); animation-delay: 0.6s; }
+  .balloon:nth-child(4) { background: radial-gradient(circle at 30% 30%, #a8edea, #4ecdc4); animation-delay: 0.9s; }
+  .balloon:nth-child(5) { background: radial-gradient(circle at 30% 30%, #ffc2d1, #fb6f92); animation-delay: 1.2s; }
+  .balloon.popped { opacity: 0; transform: scale(1.6); pointer-events: none; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .word-chip {
+    display: inline-block;
+    background: #fff0f4;
+    color: #e03e70;
+    padding: 5px 11px;
+    margin: 4px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    animation: popIn 0.4s ease;
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* Layer 3: Fake Chat */
+  .chat-box {
+    background: #e9f2ea;
+    border-radius: 16px;
+    padding: 14px;
+    text-align: left;
+    margin: 12px 0;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .bubble {
+    padding: 8px 12px;
+    border-radius: 14px;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    max-width: 84%;
+    animation: popIn 0.4s ease;
+  }
+  .bubble.left { background: #fff; color: #333; border-bottom-left-radius: 4px; }
+  .bubble.right { background: #dcf8c6; color: #222; margin-left: auto; border-bottom-right-radius: 4px; }
+
+  /* Layer 4: Memory Flip Cards */
+  .memory-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .mem-card {
+    background: #fff5f8;
+    border: 1.5px dashed var(--accent-soft);
+    border-radius: 14px;
+    padding: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .mem-card.revealed {
+    background: #fff;
+    border-style: solid;
+    border-color: var(--accent);
+  }
+  .mem-card .front { font-weight: 600; color: var(--accent); font-size: 0.92rem; }
+  .mem-card .back { display: none; font-size: 0.86rem; color: #444; margin-top: 6px; }
+  .mem-card.revealed .back { display: block; animation: popIn 0.3s ease; }
+
+  /* Layer 6: Slips */
+  .slip-box {
+    background: #fff8e7;
+    border-left: 4px solid #ffb703;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 12px 0;
+    font-size: 0.92rem;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+  }
+
+  /* Layer 7: Promise Seal */
+  .seal-btn {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 4px dashed var(--accent);
+    background: #fff0f4;
+    color: var(--accent);
+    font-size: 2.2rem;
+    cursor: pointer;
+    margin: 14px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+  }
+  .seal-btn.sealed {
+    background: linear-gradient(135deg, #ff5d8f, #ff9eb5);
+    color: #fff;
+    border-style: solid;
+    transform: rotate(-12deg) scale(1.08);
+    box-shadow: 0 10px 25px rgba(255, 93, 143, 0.45);
+  }
+
+  /* Layer 9: Deep Message */
+  .deep-text {
+    font-size: 0.92rem;
+    line-height: 1.75;
+    text-align: left;
+    color: #f4e6ff;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    margin: 12px 0;
+  }
+
+  /* Layer 10: Word-by-word Finale */
+  .finale-stage {
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+  }
+  .finale-word {
+    font-family: 'Caveat', cursive;
+    font-size: 3rem;
+    color: #ffb3c6;
+    text-shadow: 0 0 22px rgba(255, 158, 181, 0.65);
+    opacity: 0;
+    transform: translateY(15px) scale(0.92);
+    transition: all 0.8s ease;
+  }
+  .finale-word.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .finale-full {
+    font-size: 0.95rem;
+    color: #f8e8ff;
+    margin-top: 16px;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+  .finale-full.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" src="mami.mp3" loop></audio>
+<button class="music-btn" id="musicToggle" onclick="toggleMusic()">🔇 Play Music</button>
+<div id="stars"></div>
+
+<!-- Layer 1: Welcome -->
+<div class="layer active" id="layer-1">
+  <img src="r1.gif" alt="Welcome" class="sticker">
+  <h1>Oye Behna... ✨</h1>
+  <p>Aaj koi boring message nahi hai. Chhota sa 10-step surprise hai sirf tumhare liye — bina password, bina tension, bas dil se.</p>
+  <button class="btn" onclick="startJourney()">Open Surprise 💖</button>
+</div>
+
+<!-- Layer 2: 5 Balloons Pop -->
+<div class="layer" id="layer-2">
+  <img src="r2.gif" alt="Cute" class="sticker">
+  <h2>Pop All 5 Balloons 🎈</h2>
+  <p>Har balloon ke andar ek chhota sa word chhupa hai:</p>
+  <div class="balloon-grid" id="balloonGrid">
+    <div class="balloon" onclick="popBalloon(this, 'You')">1</div>
+    <div class="balloon" onclick="popBalloon(this, 'are')">2</div>
+    <div class="balloon" onclick="popBalloon(this, 'my')">3</div>
+    <div class="balloon" onclick="popBalloon(this, 'bestest')">4</div>
+    <div class="balloon" onclick="popBalloon(this, 'sister ❤️')">5</div>
+  </div>
+  <div id="balloonWords"></div>
+  <button class="btn" id="btn-2" disabled onclick="goToLayer(3)">Aage Chalein →</button>
+</div>
+
+<!-- Layer 3: Fake Chat -->
+<div class="layer" id="layer-3">
+  <img src="r3.gif" alt="Chat" class="sticker">
+  <h2>Yaad Hai Woh Din? 💬</h2>
+  <div class="chat-box" id="chatBox"></div>
+  <button class="btn" id="btn-3" disabled onclick="goToLayer(4)">Next Memory →</button>
+</div>
+
+<!-- Layer 4: Memories Wall -->
+<div class="layer" id="layer-4">
+  <img src="r4.png" alt="Memories" class="sticker">
+  <h2>3 Core Memories 📸</h2>
+  <p>Har card par tap karke kholo:</p>
+  <div class="memory-grid">
+    <div class="mem-card" onclick="revealMem(this)">
+      <div class="front">Memory #1 (Tap to open) 😂</div>
+      <div class="back">Tumhara bina wajah pair se maar khana... aur phir bhi uske baad hasi nahi rukna!</div>
+    </div>
+    <div class="mem-card" onclick="revealMem(this)">
+      <div class="front">Memory #2 (Tap to open) 🧵</div>
+      <div class="back">Jab tumne pehli baar rakhi baandhi thi — us din se dost se badhkar ek apni behn mil gayi.</div>
+    </div>
+    <div class="mem-card" onclick="revealMem(this)">
+      <div class="front">Memory #3 (Tap to open) 🍦⚡</div>
+      <div class="back">Subah tuition se pehle ghumna, ice cream khana aur Monster peena — best ritual ever!</div>
+    </div>
+  </div>
+  <button class="btn" id="btn-4" onclick="goToLayer(5)">Ek Baat Aur →</button>
+</div>
+
+<!-- Layer 5: Secret Note -->
+<div class="layer" id="layer-5">
+  <img src="r5.gif" alt="Note" class="sticker">
+  <h2>Ek Baat Aur... 💌</h2>
+  <p>Log kehte hain rishte sirf khoon se bante hain... par humne yeh rule tod diya hai.</p>
+  <p>Chahe kitna bhi busy ho jayein ya kitni bhi nok-jhok ho, tumhare saath jo apnapan lagta hai, woh kisi aur ke saath nahi lagta.</p>
+  <button class="btn" onclick="goToLayer(6)">Aur Dekho →</button>
+</div>
+
+<!-- Layer 6: Reasons You're Stuck With Me -->
+<div class="layer" id="layer-6">
+  <img src="r6.gif" alt="Slips" class="sticker">
+  <h2>Reasons You're Stuck With Me 😆</h2>
+  <div class="slip-box" id="slipText">Neeche button dabao slip nikalne ke liye!</div>
+  <button class="btn" onclick="nextSlip()" id="slipBtn">Next Slip 🎟️</button>
+  <br>
+  <button class="btn" id="btn-6" style="display:none; background: linear-gradient(135deg, #7c6bff, #a29bfe);" onclick="goToLayer(7)">Next Layer →</button>
+</div>
+
+<!-- Layer 7: Promise Seal -->
+<div class="layer" id="layer-7">
+  <img src="r7.jpeg" alt="Seal" class="sticker">
+  <h2>Lifetime Promise Seal 🤞</h2>
+  <p>Stamp par tap karke apna lifetime behn-dost backup seal karo!</p>
+  <button class="seal-btn" id="sealBtn" onclick="stampSeal()">❤️</button>
+  <p id="sealMsg" style="font-weight:600; color:#e03e70;"></p>
+  <button class="btn" id="btn-7" disabled onclick="goToLayer(8)">Next Layer →</button>
+</div>
+
+<!-- Layer 8: Compliment Button -->
+<div class="layer" id="layer-8">
+  <img src="r8.gif" alt="Compliment" class="sticker">
+  <h2>Pyara Sa Compliment 🫠</h2>
+  <div class="slip-box" id="compText" style="background:#fff0f6; border-left-color:#ff5d8f;">
+    Button dabao aur dil ki baat padho...
+  </div>
+  <button class="btn" onclick="nextCompliment()">Show Compliment 💖</button>
+  <br>
+  <button class="btn" id="btn-8" style="display:none; background: linear-gradient(135deg, #ff758f, #ff4d7d);" onclick="goToLayer(9)">Aage (Deep Note) →</button>
+</div>
+
+<!-- Layer 9: Deep "Hum" Message -->
+<div class="layer" id="layer-9">
+  <img src="r9.gif" alt="Deep Heart" class="sticker">
+  <h2>Dil Se Ek Baat... 🌙</h2>
+  <div class="deep-text">
+    Sach kahein toh kabhi socha nahi tha ki zindagi mein koi aisa aayega jo bina kisi khoon ke rishte ke, bilkul apni behn ban jayega. Humari koi behn nahi hai, par jab tum saath hoti ho, jab tumhari baatein, tumhari masti aur kabhi-kabhi tumhara pair se maarna bhi yaad aata hai, toh dil ko ek alag hi apnapan mehsoos hota hai — bilkul waise jaise apni sahi behn ke saath hota hai. Tumne humein pehli baar rakhi baandhi, aur us din ke baad se tum humare liye sirf ek dost nahi, ek aisi behn ban gayi ho jiske saath hasna, ladna, subah tuition se pehle ghumna, ice cream khana aur Monster peena sab kuch apna-apna sa lagta hai. Duniya chahe jaise bhi badle, waqt kitna bhi aage nikal jaaye, tum humare liye hamesha wahi khaas behn aur sabse achhi dost rahogi — jiska saath humare liye kisi bhi cheez se badhkar hai.
+  </div>
+  <button class="btn" onclick="goToLayer(10)">One Last Thing... ✨</button>
+</div>
+
+<!-- Layer 10: Cinematic Word-by-Word Finale -->
+<div class="layer" id="layer-10">
+  <img src="r10.jpeg" alt="Finale" class="sticker">
+  <div class="finale-stage">
+    <div class="finale-word" id="finaleWord"></div>
+    <div class="finale-full" id="finaleFull">Thankyou for becoming meri behen ❤️‍🩹</div>
+  </div>
+  <button class="btn" id="replayBtn" style="display:none; margin-top:16px;" onclick="location.reload()">Phir Se Dekhein ↺</button>
+</div>
+
+<div class="progress" id="progressDots"></div>
+
+<script>
+  const totalLayers = 10;
+  let currentLayer = 1;
+  const bgMusic = document.getElementById('bgMusic');
+  const musicToggle = document.getElementById('musicToggle');
+
+  // Create progress dots
+  const dotsWrap = document.getElementById('progressDots');
+  for (let i = 1; i <= totalLayers; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 1 ? ' active' : '');
+    dotsWrap.appendChild(d);
+  }
+
+  // Create twinkling stars
+  const starsWrap = document.getElementById('stars');
+  for (let i = 0; i < 65; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 1;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.setProperty('--dur', (Math.random() * 2.5 + 1.5) + 's');
+    starsWrap.appendChild(s);
+  }
+
+  function toggleMusic() {
+    if (bgMusic.paused) {
+      bgMusic.play().then(() => {
+        musicToggle.textContent = '🔊 Music On';
+      }).catch(() => {});
+    } else {
+      bgMusic.pause();
+      musicToggle.textContent = '🔇 Play Music';
+    }
+  }
+
+  function startJourney() {
+    bgMusic.play().then(() => {
+      musicToggle.textContent = '🔊 Music On';
+    }).catch(() => {});
+    goToLayer(2);
+  }
+
+  function goToLayer(num) {
+    document.getElementById('layer-' + currentLayer).classList.remove('active');
+    currentLayer = num;
+    document.getElementById('layer-' + currentLayer).classList.add('active');
+
+    // Update progress dots
+    const dots = document.querySelectorAll('.dot');
+    dots.forEach((d, idx) => d.classList.toggle('active', idx + 1 === currentLayer));
+
+    // Switch background to Starry Night on Layers 9 & 10
+    if (currentLayer >= 9) {
+      document.body.classList.add('night-mode');
+    } else {
+      document.body.classList.remove('night-mode');
+    }
+
+    if (currentLayer === 3) playChat();
+    if (currentLayer === 10) playFinale();
+  }
+
+  // Layer 2: Balloons
+  let poppedCount = 0;
+  function popBalloon(el, word) {
+    if (el.classList.contains('popped')) return;
+    el.classList.add('popped');
+    poppedCount++;
+    const chip = document.createElement('span');
+    chip.className = 'word-chip';
+    chip.textContent = word;
+    document.getElementById('balloonWords').appendChild(chip);
+    if (poppedCount === 5) {
+      document.getElementById('btn-2').disabled = false;
+    }
+  }
+
+  // Layer 3: Fake Chat
+  let chatStarted = false;
+  function playChat() {
+    if (chatStarted) return;
+    chatStarted = true;
+    const msgs = [
+      { side: 'left', text: 'Oye, pehli baar rakhi baandhi thi woh din yaad hai? 🥺' },
+      { side: 'right', text: 'Haan yaar! Bilkul unexpected tha par sabse special 💫' },
+      { side: 'left', text: 'Tab se tu meri best friend bhi hai aur meri behen bhi!' },
+      { side: 'right', text: 'Hamesha ke liye — no refund, no exchange 😂❤️' }
+    ];
+    const box = document.getElementById('chatBox');
+    msgs.forEach((m, i) => {
+      setTimeout(() => {
+        const b = document.createElement('div');
+        b.className = 'bubble ' + m.side;
+        b.textContent = m.text;
+        box.appendChild(b);
+        box.scrollTop = box.scrollHeight;
+        if (i === msgs.length - 1) {
+          document.getElementById('btn-3').disabled = false;
+        }
+      }, i * 1000 + 300);
+    });
+  }
+
+  // Layer 4: Memories
+  function revealMem(card) {
+    card.classList.add('revealed');
+  }
+
+  // Layer 6: Slips
+  const slips = [
+    '1. Kyunki subah tuition se pehle ice cream + Monster ka partner aur kaun banega? ⚡🍦',
+    '2. Kyunki tumhare jokes par sirf hum hi poora has sakte hain 😂',
+    '3. Kyunki lifetime backup aur secret keeper ab free mein nahi milta!'
+  ];
+  let slipIdx = 0;
+  function nextSlip() {
+    document.getElementById('slipText').textContent = slips[slipIdx];
+    slipIdx++;
+    if (slipIdx >= slips.length) {
+      document.getElementById('slipBtn').style.display = 'none';
+      document.getElementById('btn-6').style.display = 'inline-block';
+    }
+  }
+
+  // Layer 7: Promise Seal
+  function stampSeal() {
+    const btn = document.getElementById('sealBtn');
+    btn.classList.add('sealed');
+    btn.textContent = '✓';
+    document.getElementById('sealMsg').textContent = 'SEALED FOREVER! Lifetime behn-dost backup active ❤️';
+    document.getElementById('btn-7').disabled = false;
+  }
+
+  // Layer 8: Compliments
+  const compliments = [
+    'Meri koi behn nahi hai, par tumhare saath aisa lagta hai jaise hum apni sahi mein behn ke saath hi hain! 🫠',
+    'Tum meri zindagi ki sabse best sister from another mother ho ❤️'
+  ];
+  let compIdx = 0;
+  function nextCompliment() {
+    document.getElementById('compText').textContent = compliments[compIdx];
+    compIdx++;
+    if (compIdx >= compliments.length) {
+      compIdx = 0;
+      document.getElementById('btn-8').style.display = 'inline-block';
+    }
+  }
+
+  // Layer 10: Word-by-word cinematic finale
+  let finalePlayed = false;
+  function playFinale() {
+    if (finalePlayed) return;
+    finalePlayed = true;
+    const words = ['Thankyou', 'for', 'becoming', 'meri', 'behen ❤️‍🩹'];
+    const wordEl = document.getElementById('finaleWord');
+    const fullEl = document.getElementById('finaleFull');
+
+    words.forEach((w, i) => {
+      setTimeout(() => {
+        wordEl.classList.remove('show');
+        setTimeout(() => {
+          wordEl.textContent = w;
+          wordEl.classList.add('show');
+          if (i === words.length - 1) {
+            setTimeout(() => {
+              fullEl.classList.add('show');
+              document.getElementById('replayBtn').style.display = 'inline-block';
+            }, 1000);
+          }
+        }, 250);
+      }, i * 1800);
+    });
+  }
+</script>
+</body>
+</html>
